@@ -3,6 +3,27 @@
 A debugger for Windows programs, 64-bit and 32-bit, made for people who are new to it.
 One app handles both kinds. Every line of code is explained in plain words.
 
+## Why EasyDbg if you are new to this?
+
+[x64dbg](https://x64dbg.com) is a great debugger, but it is built for people who already read assembly.
+EasyDbg is built for the time before that. This is what makes it easier to start with:
+
+| When you want to... | EasyDbg | x64dbg |
+|---|---|---|
+| Understand the code | C code right next to the instructions, highlighted together as you step | Shows the instructions; C code needs a plugin |
+| Know what a line does | A plain sentence for each line, such as "Jump if EAX is zero" | General help for each kind of instruction |
+| Find where the program really starts | One click finds the main function | You find it yourself |
+| Find what decides a message like "Wrong password" | "Find the check before it" goes to the jump that most likely decides it | Finds the text; you trace back yourself |
+| Stop when something happens | Pick "Shows a message box" or "Compares two texts" from a list | Set breakpoints on Windows functions you know by name |
+| See what kind of program it is | A short report in plain words | You put it together yourself |
+| Debug 32-bit and 64-bit programs | The same app for both | A separate program for each |
+
+x64dbg is the better choice once you need more: breakpoints with conditions, writing assembly, scripts, plugins,
+a graph view, rebuilding imports of unpacked programs. It also has many years of use behind it, and EasyDbg is new.
+Many people will do well to start here and move on to x64dbg later.
+
+The comparison covers what x64dbg includes itself, going by its own feature list in December 2026.
+
 ## Start
 
 Build it first (see the end of this page), then open `target\release\easydbg.exe` and drop a program on the window. The code view opens at its main function.
@@ -92,3 +113,8 @@ bash tests/build_fixtures.sh
 ```powershell
 cargo test
 ```
+
+## Licence
+
+EasyDbg is open source under the [MIT licence](LICENSE): use it, change it and share it freely, just keep the
+copyright notice. It is not connected to x64dbg.
