@@ -1,0 +1,36 @@
+# Builds EasyDbg and publishes it as a download whenever a version tag such as v0.1.0 is pushed.
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: windows-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - name: Build
+        run: cargo build --release --locked
+      - name: Publish
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $ErrorActionPreference = "Stop"
+          Copy-Item target/release/easydbg.exe EasyDbg.exe
+          $hash = (Get-FileHash EasyDbg.exe -Algorithm SHA256).Hash.ToLower()
+          @(
+            "Download **EasyDbg.exe** below and open it. Nothing has to be installed. It runs on 64-bit Windows and debugs 64-bit and 32-bit programs."
+            ""
+            "The app is not signed, so Windows may show a warning the first time. Choose **More info**, then **Run anyway**."
+            ""
+            "Built by GitHub from the source code of this version. SHA-256 of EasyDbg.exe:"
+            ""
+            "``$hash``"
+          ) | Set-Content notes.md
+          gh release create $env:GITHUB_REF_NAME EasyDbg.exe --title "EasyDbg $($env:GITHUB_REF_NAME.TrimStart('v'))" --notes-file notes.md --verify-tag
