@@ -1,0 +1,39 @@
+[package]
+name = "easydbg"
+version = "0.1.0"
+edition = "2021"
+description = "A beginner-friendly debugger for 64-bit and 32-bit Windows programs"
+
+[dependencies]
+eframe = { version = "0.33", default-features = false, features = ["glow", "default_fonts"] }
+iced-x86 = "1.21"
+rfd = { version = "0.15", default-features = false }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+windows-sys = { version = "0.60", features = [
+    "Win32_Foundation",
+    "Win32_Security",
+    "Win32_Storage_FileSystem",
+    "Win32_System_Diagnostics_Debug",
+    "Win32_System_Diagnostics_ToolHelp",
+    "Win32_System_Kernel",
+    "Win32_System_Memory",
+    "Win32_System_SystemInformation",
+    "Win32_System_Threading",
+    "Win32_UI_Shell",
+    "Win32_UI_WindowsAndMessaging",
+] }
+
+[profile.dev]
+opt-level = 1
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+
+# Fast rebuilds while working on the app: cargo build --profile quick
+[profile.quick]
+inherits = "release"
+opt-level = 1
+lto = false
+incremental = true
