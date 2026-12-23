@@ -1,7 +1,9 @@
 #!/bin/bash
 # Builds the test programs into tests/bin (needs Visual Studio C++). Runs compilers in parallel.
 cd "$(dirname "$0")"; mkdir -p bin; cd bin
-VC=$(ls -d "/c/Program Files/Microsoft Visual Studio/2022/"*/VC/Tools/MSVC/* | tail -1)
+# Visual Studio itself, or the free Build Tools (they go to the other folder)
+VC=$(ls -d "/c/Program Files/Microsoft Visual Studio/2022/"*/VC/Tools/MSVC/* "/c/Program Files (x86)/Microsoft Visual Studio/2022/"*/VC/Tools/MSVC/* 2>/dev/null | head -1)
+[ -n "$VC" ] || { echo "Visual Studio 2022 with C++ was not found."; exit 1; }
 KIT="/c/Program Files (x86)/Windows Kits/10"; V=$(ls "$KIT/Lib" | tail -1)
 w() { cygpath -w "$1"; }
 export INCLUDE="$(w "$VC/include");$(w "$KIT/Include/$V/ucrt");$(w "$KIT/Include/$V/um");$(w "$KIT/Include/$V/shared")"

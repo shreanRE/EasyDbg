@@ -3,6 +3,68 @@
 A debugger for Windows programs, 64-bit and 32-bit, made for people who are new to it.
 One app handles both kinds. Every line of code is explained in plain words.
 
+## Build and install
+
+EasyDbg runs on 64-bit Windows. There is no ready-made download yet, so you build it yourself.
+It takes three steps, all typed into PowerShell.
+
+**1. Install the tools** (once; skip what you already have)
+
+```powershell
+winget install -e --id Git.Git
+```
+
+```powershell
+winget install -e --id Rustlang.Rustup
+```
+
+```powershell
+winget install -e --id Microsoft.VisualStudio.2022.BuildTools --override "--wait --passive --add Microsoft.VisualStudio.Workload.VCTools --includeRecommended"
+```
+
+The last one is Microsoft's free C++ Build Tools, which Rust needs (several GB). If you have Visual Studio 2022
+with "Desktop development with C++", you don't need it. **Close PowerShell and open it again** when all are done.
+
+**2. Download and build EasyDbg** (a few minutes the first time)
+
+```powershell
+git clone https://github.com/shreanRE/EasyDbg.git
+```
+
+```powershell
+cd EasyDbg
+```
+
+```powershell
+cargo build --release
+```
+
+**3. Open it**
+
+```powershell
+.\target\release\easydbg.exe
+```
+
+That single file is the whole app. Copy it wherever you like, such as your desktop; nothing else has to be installed.
+Continue with [First steps](#first-steps).
+
+<details>
+<summary><b>Run the tests</b> (only if you want to change the code)</summary>
+
+First build the small programs the tests take apart:
+
+```powershell
+& "C:\Program Files\Git\bin\bash.exe" tests/build_fixtures.sh
+```
+
+Then run all tests:
+
+```powershell
+cargo test
+```
+
+</details>
+
 ## Why EasyDbg if you are new to this?
 
 [x64dbg](https://x64dbg.com) is a great debugger, but it is built for people who already read assembly.
@@ -24,9 +86,9 @@ Many people will do well to start here and move on to x64dbg later.
 
 The comparison covers what x64dbg includes itself, going by its own feature list in December 2026.
 
-## Start
+## First steps
 
-Build it first (see the end of this page), then open `target\release\easydbg.exe` and drop a program on the window. The code view opens at its main function.
+Open EasyDbg and drop a program on the window. The code view opens at its main function.
 Press **Start** (F9) to run it; it stops at main. Press **Step over** (F8) to go line by line.
 
 ## One-click tools
@@ -97,22 +159,6 @@ the instructions.
 
 A program you open and start really runs. Use a virtual machine for anything you don't trust.
 Only work on programs you own or are allowed to study.
-
-## Build and test
-
-Needs Rust. The tests also need Visual Studio 2022 with C++, and Git Bash.
-
-```powershell
-cargo build --release
-```
-
-```powershell
-bash tests/build_fixtures.sh
-```
-
-```powershell
-cargo test
-```
 
 ## Licence
 

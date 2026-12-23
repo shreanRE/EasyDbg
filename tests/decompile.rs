@@ -14,7 +14,10 @@ fn newest(dir: &str, under: &str) -> PathBuf {
 }
 
 fn cl(arch: &str, dir: &Path, args: &[&str]) -> (bool, String) {
-    let vs = newest(r"C:\Program Files\Microsoft Visual Studio\2022", r"VC\Tools\MSVC");
+    // Visual Studio itself, or the free Build Tools (they go to the other folder)
+    let home = [r"C:\Program Files\Microsoft Visual Studio\2022", r"C:\Program Files (x86)\Microsoft Visual Studio\2022"];
+    let has = |d: &&&str| std::fs::read_dir(d).is_ok_and(|mut e| e.any(|e| e.is_ok_and(|e| e.path().join(r"VC\Tools\MSVC").exists())));
+    let vs = newest(home.iter().find(has).expect("Visual Studio 2022 with C++ was not found"), r"VC\Tools\MSVC");
     let vc = newest(vs.to_str().unwrap(), "include").parent().unwrap().to_path_buf();
     let kit = r"C:\Program Files (x86)\Windows Kits\10";
     let (inc, lib) = (newest(&format!(r"{kit}\Include"), "um").parent().unwrap().to_path_buf(), newest(&format!(r"{kit}\Lib"), "um").parent().unwrap().to_path_buf());
