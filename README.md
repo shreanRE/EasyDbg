@@ -3,9 +3,17 @@
 A debugger for Windows programs, 64-bit and 32-bit, made for people who are new to it.
 One app handles both kinds. Every line of code is explained in plain words.
 
-## Build and install
+## Download
 
-EasyDbg runs on 64-bit Windows. There is no ready-made download yet, so you build it yourself.
+**[⬇ Download EasyDbg.exe](https://github.com/shreanRE/EasyDbg/releases/latest/download/EasyDbg.exe)** and open it.
+It is one file for 64-bit Windows, and nothing has to be installed. Continue with [First steps](#first-steps).
+
+The app is not signed, so Windows may show a warning the first time. Choose **More info**, then **Run anyway**.
+Every version is built by GitHub from the code on this page; see [all versions](https://github.com/shreanRE/EasyDbg/releases).
+
+## Build it yourself
+
+You only need this if you want to change EasyDbg or prefer your own build.
 It takes three steps, all typed into PowerShell.
 
 **1. Install the tools** (once; skip what you already have)
@@ -45,8 +53,7 @@ cargo build --release
 .\target\release\easydbg.exe
 ```
 
-That single file is the whole app. Copy it wherever you like, such as your desktop; nothing else has to be installed.
-Continue with [First steps](#first-steps).
+That single file is the whole app, so you can copy it wherever you like.
 
 <details>
 <summary><b>Run the tests</b> (only if you want to change the code)</summary>
